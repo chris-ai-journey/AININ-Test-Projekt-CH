@@ -213,7 +213,7 @@ function erstelleKarte(angebot) {
       '</div>' +
       '<button type="button" class="knopf karte-knopf" data-id="' + schuetze(angebot.id) + '"' +
         (ausgebucht ? ' disabled' : '') + '>' +
-        (ausgebucht ? 'Ausgebucht' : 'Buchen') +
+        (ausgebucht ? 'Ausgebucht' : 'Anfragen') +
       '</button>' +
     '</div>';
 
@@ -308,7 +308,7 @@ function erzeugeBuchungsDialog() {
     '<div class="dialog-innen">' +
       '<button type="button" class="dialog-zu" data-schliessen aria-label="Fenster schließen">×</button>' +
       '<div id="buchung-formular-bereich">' +
-        '<h2 id="buchung-titel">Platz buchen</h2>' +
+        '<h2 id="buchung-titel">Platz anfragen</h2>' +
         '<p id="buchung-angebot" class="buchung-angebot"></p>' +
         '<form id="buchung-formular" novalidate>' +
           '<div class="feld">' +
@@ -337,13 +337,14 @@ function erzeugeBuchungsDialog() {
           '<div class="feld feld--haken">' +
             '<label for="b-einverstanden">' +
               '<input type="checkbox" id="b-einverstanden" name="einverstanden" aria-describedby="f-einverstanden">' +
-              '<span>Ich bin einverstanden, dass meine Angaben für die Buchung verwendet werden. *</span>' +
+              '<span>Ich bin einverstanden, dass meine Angaben für die Anfrage und Buchung verwendet werden. *</span>' +
             '</label>' +
             '<p class="fehler" id="f-einverstanden"></p>' +
           '</div>' +
-          '<p class="hinweis">* Pflichtfeld. Nach dem Absenden öffnet sich Ihr E-Mail-Programm mit einer fertigen Buchungsanfrage.</p>' +
+          '<p class="hinweis-box hinweis-verbindlich">Nach Bestätigung Ihrer Anfrage durch uns ist die Buchung verbindlich.</p>' +
+          '<p class="hinweis">* Pflichtfeld. Nach dem Absenden öffnet sich Ihr E-Mail-Programm mit einer fertigen Anfrage.</p>' +
           '<p class="knopf-reihe">' +
-            '<button type="submit" class="knopf">Buchung absenden</button>' +
+            '<button type="submit" class="knopf">Anfrage absenden</button>' +
             '<button type="button" class="knopf knopf--hell" data-schliessen>Abbrechen</button>' +
           '</p>' +
         '</form>' +
@@ -465,7 +466,7 @@ function erstelleMailLink(angebot, daten) {
   const zeilen = [
     'Hallo ' + FIRMA.name + ',',
     '',
-    'ich möchte gerne folgendes Angebot buchen:',
+    'ich möchte gerne folgendes Angebot anfragen:',
     '',
     'Angebot: ' + angebot.titel,
     'Termin: ' + formatiereTermin(angebot),
@@ -512,11 +513,12 @@ function sendeBuchung(ereignis) {
   bestaetigung.innerHTML =
     '<span class="bestaetigung-symbol">' + SYMBOLE.bluete + '</span>' +
     '<h2 id="bestaetigung-titel" tabindex="-1">Vielen Dank, ' + schuetze(daten.name) + '!</h2>' +
-    '<p>Ihr Platz für <strong>' + schuetze(angebot.titel) + '</strong> am ' +
+    '<p>Ihre Anfrage für <strong>' + schuetze(angebot.titel) + '</strong> am ' +
       schuetze(formatiereTermin(angebot)) + ' ist vorgemerkt (' +
       (daten.personen === 1 ? '1 Person' : daten.personen + ' Personen') + ').</p>' +
-    '<p><strong>Wichtig:</strong> Ihr E-Mail-Programm öffnet sich jetzt mit einer fertigen Buchungsanfrage. ' +
-      'Bitte senden Sie diese E-Mail ab. Erst dann ist Ihre Buchung bei uns angekommen.</p>' +
+    '<p><strong>Wichtig:</strong> Ihr E-Mail-Programm öffnet sich jetzt mit einer fertigen Anfrage. ' +
+      'Bitte senden Sie diese E-Mail ab. Erst dann ist Ihre Anfrage bei uns angekommen.</p>' +
+    '<p>Wir melden uns mit einer Bestätigung bei Ihnen. Nach Bestätigung Ihrer Anfrage durch uns ist die Buchung verbindlich.</p>' +
     '<p>Hat sich kein E-Mail-Programm geöffnet? Dann schreiben Sie uns bitte direkt an ' +
       '<a href="mailto:' + FIRMA.email + '">' + FIRMA.email + '</a>.</p>' +
     '<p class="knopf-reihe">' +

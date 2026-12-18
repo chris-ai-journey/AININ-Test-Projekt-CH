@@ -5,7 +5,7 @@ Stand: 18.12.2026
 ## 1. Zweck
 
 Herbal Experience bietet rund um Ingolstadt Kräuterwanderungen, Kräuter-Seminare und Workshops sowie Retreats an.
-Die Website stellt die Firma und ihre Angebote vor. Besucher können Termine ansehen und einen Platz buchen.
+Die Website stellt die Firma und ihre Angebote vor. Besucher können Termine ansehen und einen Platz anfragen. Nach Bestätigung der Anfrage durch die Firma ist die Buchung verbindlich.
 
 Die Website soll in **einer Arbeitsrunde** fertig gebaut werden können.
 
@@ -13,7 +13,7 @@ Die Website soll in **einer Arbeitsrunde** fertig gebaut werden können.
 
 | Nutzer | Was will die Person? |
 |---|---|
-| **Interessierte** (Hauptnutzer) | Angebote entdecken, Termine und Preise vergleichen, einen Platz buchen. |
+| **Interessierte** (Hauptnutzer) | Angebote entdecken, Termine und Preise vergleichen, einen Platz anfragen. |
 | **Die Firma** (Herbal Experience) | Buchungsanfragen per E-Mail bekommen. Angebote ändern, indem sie eine einzige Datei bearbeitet. |
 
 Die meisten Besucher kommen vermutlich mit dem Handy. Die Website muss deshalb auf kleinen Bildschirmen gut funktionieren.
@@ -29,7 +29,7 @@ Die meisten Besucher kommen vermutlich mit dem Handy. Die Website muss deshalb a
    - **Über uns**: kurze Vorstellung der Firma (Beispieltext).
    - **Kontakt**: E-Mail-Adresse, Region, Platzhalter für Impressum und Datenschutz.
 2. **Angebotskarten** zeigen: Art (Wanderung, Seminar/Workshop, Retreat), Titel, kurze Beschreibung, Datum, Uhrzeit oder Dauer, Ort, Preis pro Person und freie Plätze.
-3. **Buchen**: Jede Karte hat einen Knopf „Buchen“. Er öffnet ein Buchungsfenster mit diesen Feldern:
+3. **Anfragen**: Jede Karte hat einen Knopf „Anfragen“. Er öffnet das Fenster „Platz anfragen“ mit diesen Feldern:
    - Name (Pflicht)
    - E-Mail (Pflicht, wird auf richtiges Format geprüft)
    - Telefon (freiwillig)
@@ -39,7 +39,7 @@ Die meisten Besucher kommen vermutlich mit dem Handy. Die Website muss deshalb a
 4. **Nach dem Absenden** passiert beides zugleich:
    - Die Buchung wird im Browser gespeichert. Die freien Plätze des Angebots sinken sofort. Eine Bestätigung erscheint auf der Seite.
    - Das E-Mail-Programm des Besuchers öffnet sich mit einer fertigen Buchungsanfrage an **herbal-experience@gmail.com**. Darin stehen Angebot, Datum, Personen und Kontaktdaten.
-5. **Ausgebucht**: Hat ein Angebot keine freien Plätze mehr, steht „Ausgebucht“ auf der Karte, und der Knopf „Buchen“ ist gesperrt.
+5. **Ausgebucht**: Hat ein Angebot keine freien Plätze mehr, steht „Ausgebucht“ auf der Karte, und der Knopf „Anfragen“ ist gesperrt.
 6. **Beispiel-Angebote**: ungefähr 8 erfundene, realistische Angebote im Raum Ingolstadt für 2027, aus allen drei Arten gemischt.
 7. **Bilder**: gezeichnete Symbole (Blätter, Blüten, Wege), direkt im Code als SVG. SVG heißt Vektorgrafik: Die Bilder bleiben in jeder Größe scharf. Zusätzlich kann jedes Angebot ein eigenes Foto bekommen (siehe Abschnitt 4). Fehlt das Foto, erscheint automatisch das Symbol.
 
@@ -57,7 +57,7 @@ Die meisten Besucher kommen vermutlich mit dem Handy. Die Website muss deshalb a
 
 - Die Seite zeigt **alle 12 Monate untereinander**, beginnend mit dem aktuellen Monat (z. B. Dezember, Januar, …, November). Jeder Monat zeigt:
   - welche Kräuter in diesem Monat gesammelt werden können, jeweils mit Name, Symbol und einem Satz dazu,
-  - welche Angebote in diesem Monat stattfinden, mit Knopf „Buchen“.
+  - welche Angebote in diesem Monat stattfinden, mit Knopf „Anfragen“.
 - Der aktuelle Monat ist mit „jetzt“ und einem farbigen Rand markiert.
 - **Filter** oben: „Alle Monate“ (Standard), „Aktueller Monat (…)“ und „Folgemonat (…)“, jeweils mit Monatsnamen.
 - **Sprungleiste**: 12 Monatsfelder in derselben Reihenfolge. Ein Klick springt zum Monat. Ist der Monat durch den Filter versteckt, wird vorher auf „Alle Monate“ umgestellt.
@@ -143,7 +143,7 @@ Mindestens 15 Kräuter, sodass jeder Monat mindestens ein Kraut hat.
 - Mitte: Inhalt der Seite.
 - Unten: E-Mail-Adresse, Region, Links zu Impressum und Datenschutz (Platzhalter).
 
-**Angebotskarten**: Bild oder Symbol oben, darunter eine farbige Marke für die Art (jede Art eine eigene Farbe), Titel, Termin, Ort, Preis, ein Balken für freie Plätze und der Knopf „Buchen“.
+**Angebotskarten**: Bild oder Symbol oben, darunter eine farbige Marke für die Art (jede Art eine eigene Farbe), Titel, Termin, Ort, Preis, ein Balken für freie Plätze und der Knopf „Anfragen“.
 
 **Buchungsfenster**: erscheint über der Seite. Schließen mit „×“, mit der Taste Esc oder per Klick daneben. Fehler erscheinen direkt unter dem jeweiligen Feld.
 
@@ -201,7 +201,7 @@ Die Website ist fertig, wenn alle Punkte erfüllt sind:
 - [ ] Nach einer gültigen Buchung sinken die freien Plätze sofort, und eine Bestätigung erscheint.
 - [ ] Nach einer gültigen Buchung öffnet sich das E-Mail-Programm mit Empfänger herbal-experience@gmail.com und allen Buchungsangaben.
 - [ ] Nach dem Neuladen der Seite stimmen die freien Plätze noch.
-- [ ] Ein Angebot ohne freie Plätze zeigt „Ausgebucht“, und „Buchen“ ist gesperrt.
+- [ ] Ein Angebot ohne freie Plätze zeigt „Ausgebucht“, und „Anfragen“ ist gesperrt.
 - [ ] Liegt `bilder/<id>.jpg` vor, erscheint das Foto. Sonst erscheint das Symbol, ohne kaputtes Bild-Zeichen.
 
 **Highlight 1: Filter**
