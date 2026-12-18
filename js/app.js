@@ -229,17 +229,68 @@ function erstelleKarte(angebot) {
   return karte;
 }
 
+function nachDatum(a, b) {
+  return a.datum.localeCompare(b.datum);
+}
+
 function zeigeAngebote() {
   const bereich = document.getElementById('angebote');
   if (!bereich) return;
 
-  const sortiert = ANGEBOTE.slice().sort(function (a, b) {
-    return a.datum.localeCompare(b.datum);
-  });
+  const sichtbar = ANGEBOTE
+    .filter(function (a) { return aktiverFilter === 'alle' || a.art === aktiverFilter; })
+    .sort(nachDatum);
 
   bereich.innerHTML = '';
-  sortiert.forEach(function (angebot) {
+  sichtbar.forEach(function (angebot) {
     bereich.appendChild(erstelleKarte(angebot));
+  });
+
+  if (sichtbar.length === 0) {
+    bereich.innerHTML = '<p>Zurzeit gibt es hier keine Termine. ' +
+      '<a href="kontakt.html">Fragen Sie uns gerne nach einem Termin.</a></p>';
+  }
+
+  document.querySelectorAll('.filter-knopf').forEach(function (knopf) {
+    knopf.setAttribute('aria-pressed', knopf.dataset.art === aktiverFilter ? 'true' : 'false');
+  });
+
+  const anzahl = document.getElementById('anzahl');
+  if (anzahl) {
+    anzahl.textContent = sichtbar.length === 1 ? '1 Angebot' : sichtbar.length + ' Angebote';
+  }
+}
+
+/* ---------- Highlight 1: Angebote filtern ---------- */
+
+let aktiverFilter = 'alle';
+
+function initFilter() {
+  const knoepfe = document.querySelectorAll('.filter-knopf');
+  if (knoepfe.length === 0) return;
+
+  // Filter aus der Adresse übernehmen, z. B. angebote.html?art=retreat
+  const art = new URLSearchParams(window.location.search).get('art');
+  if (art && ARTEN[art]) {
+    aktiverFilter = art;
+  }
+
+  knoepfe.forEach(function (knopf) {
+    knopf.addEventListener('click', function () {
+      aktiverFilter = knopf.dataset.art;
+      zeigeAngebote();
+      try {
+        const adresse = new URL(window.location.href);
+        if (aktiverFilter === 'alle') {
+          adresse.searchParams.delete('art');
+        } else {
+          adresse.searchParams.set('art', aktiverFilter);
+        }
+        history.replaceState(null, '', adresse.href);
+      } catch (fehler) {
+        // Manche Browser erlauben das bei Dateien nicht. Der Filter funktioniert trotzdem.
+      }
+    });
   });
 }
 
@@ -247,12 +298,67 @@ function zeigeAngebote() {
 
 let aktuellesAngebot = null;
 
-function initBuchung() {
-  const dialog = document.getElementById('buchung');
-  const bereich = document.getElementById('angebote');
-  if (!dialog || !bereich) return;
+/* Fügt das Buchungsfenster in die Seite ein (Seiten Angebote und Kräuter-Kalender). */
+function erzeugeBuchungsDialog() {
+  const dialog = document.createElement('dialog');
+  dialog.id = 'buchung';
+  dialog.className = 'buchung';
+  dialog.setAttribute('aria-labelledby', 'buchung-titel');
+  dialog.innerHTML =
+    '<div class="dialog-innen">' +
+      '<button type="button" class="dialog-zu" data-schliessen aria-label="Fenster schließen">×</button>' +
+      '<div id="buchung-formular-bereich">' +
+        '<h2 id="buchung-titel">Platz buchen</h2>' +
+        '<p id="buchung-angebot" class="buchung-angebot"></p>' +
+        '<form id="buchung-formular" novalidate>' +
+          '<div class="feld">' +
+            '<label for="b-name">Name *</label>' +
+            '<input type="text" id="b-name" name="name" autocomplete="name" aria-describedby="f-name">' +
+            '<p class="fehler" id="f-name"></p>' +
+          '</div>' +
+          '<div class="feld">' +
+            '<label for="b-email">E-Mail *</label>' +
+            '<input type="email" id="b-email" name="email" autocomplete="email" aria-describedby="f-email">' +
+            '<p class="fehler" id="f-email"></p>' +
+          '</div>' +
+          '<div class="feld">' +
+            '<label for="b-telefon">Telefon (freiwillig)</label>' +
+            '<input type="tel" id="b-telefon" name="telefon" autocomplete="tel">' +
+          '</div>' +
+          '<div class="feld">' +
+            '<label for="b-personen">Anzahl Personen *</label>' +
+            '<input type="number" id="b-personen" name="personen" min="1" step="1" value="1" inputmode="numeric" aria-describedby="f-personen">' +
+            '<p class="fehler" id="f-personen"></p>' +
+          '</div>' +
+          '<div class="feld">' +
+            '<label for="b-nachricht">Nachricht (freiwillig)</label>' +
+            '<textarea id="b-nachricht" name="nachricht" rows="3" placeholder="z. B. Fragen, Ernährungswünsche"></textarea>' +
+          '</div>' +
+          '<div class="feld feld--haken">' +
+            '<label for="b-einverstanden">' +
+              '<input type="checkbox" id="b-einverstanden" name="einverstanden" aria-describedby="f-einverstanden">' +
+              '<span>Ich bin einverstanden, dass meine Angaben für die Buchung verwendet werden. *</span>' +
+            '</label>' +
+            '<p class="fehler" id="f-einverstanden"></p>' +
+          '</div>' +
+          '<p class="hinweis">* Pflichtfeld. Nach dem Absenden öffnet sich Ihr E-Mail-Programm mit einer fertigen Buchungsanfrage.</p>' +
+          '<p class="knopf-reihe">' +
+            '<button type="submit" class="knopf">Buchung absenden</button>' +
+            '<button type="button" class="knopf knopf--hell" data-schliessen>Abbrechen</button>' +
+          '</p>' +
+        '</form>' +
+      '</div>' +
+      '<div id="buchung-bestaetigung" hidden></div>' +
+    '</div>';
+  document.body.appendChild(dialog);
+  return dialog;
+}
 
-  bereich.addEventListener('click', function (ereignis) {
+function initBuchung() {
+  if (!document.getElementById('angebote') && !document.getElementById('monatsraster')) return;
+  const dialog = erzeugeBuchungsDialog();
+
+  document.addEventListener('click', function (ereignis) {
     const knopf = ereignis.target.closest('.karte-knopf');
     if (knopf && !knopf.disabled) {
       oeffneBuchung(knopf.dataset.id);
@@ -399,7 +505,7 @@ function sendeBuchung(ereignis) {
     zeitpunkt: new Date().toISOString()
   });
 
-  zeigeAngebote();
+  aktualisiereAnsicht();
 
   const mailLink = erstelleMailLink(angebot, daten);
   const bestaetigung = document.getElementById('buchung-bestaetigung');
@@ -429,36 +535,109 @@ function sendeBuchung(ereignis) {
   window.location.href = mailLink;
 }
 
-/* ---------- Kräuter-Liste (Seite Kräuter-Kalender) ---------- */
+/* ---------- Highlight 2: Kräuter-Jahreskalender ---------- */
 
-function zeigeKraeuterListe() {
-  const bereich = document.getElementById('kraeuter-liste');
-  if (!bereich) return;
+const MONATE_KURZ = ['Jan', 'Feb', 'März', 'Apr', 'Mai', 'Juni', 'Juli', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+
+let aktuellerMonat = new Date().getMonth() + 1;
+
+function angeboteImMonat(monat) {
+  return ANGEBOTE
+    .filter(function (a) { return alsDatum(a.datum).getMonth() + 1 === monat; })
+    .sort(nachDatum);
+}
+
+function kraeuterImMonat(monat) {
+  return KRAEUTER.filter(function (k) { return k.monate.indexOf(monat) !== -1; });
+}
+
+function initKalender() {
+  const raster = document.getElementById('monatsraster');
+  if (!raster) return;
 
   const jetzt = new Date().getMonth() + 1;
-  let html = '';
+  raster.innerHTML = '';
 
   for (let monat = 1; monat <= 12; monat++) {
-    const kraeuter = KRAEUTER.filter(function (k) { return k.monate.indexOf(monat) !== -1; });
-    const istJetzt = monat === jetzt;
+    const termine = angeboteImMonat(monat).length;
+    const knopf = document.createElement('button');
+    knopf.type = 'button';
+    knopf.className = 'monat-knopf' + (monat === jetzt ? ' monat-knopf--jetzt' : '');
+    knopf.dataset.monat = monat;
+    knopf.setAttribute('aria-pressed', 'false');
 
-    html += '<section class="monat' + (istJetzt ? ' monat--jetzt' : '') + '" aria-labelledby="monat-' + monat + '">' +
-      '<h2 id="monat-' + monat + '">' + MONATE[monat - 1] +
-        (istJetzt ? ' <span class="jetzt-marke">jetzt</span>' : '') +
-      '</h2>' +
-      '<ul class="kraeuter">';
+    let beschreibung = MONATE[monat - 1];
+    if (termine > 0) beschreibung += ', ' + (termine === 1 ? '1 Termin' : termine + ' Termine');
+    if (monat === jetzt) beschreibung += ', aktueller Monat';
+    knopf.setAttribute('aria-label', beschreibung);
 
-    kraeuter.forEach(function (kraut) {
-      html += '<li>' +
-        '<span class="kraut-symbol">' + (SYMBOLE[kraut.symbol] || SYMBOLE.blatt) + '</span>' +
-        '<span><strong>' + schuetze(kraut.name) + '</strong><br>' + schuetze(kraut.info) + '</span>' +
-        '</li>';
-    });
+    knopf.innerHTML =
+      '<span class="monat-name">' + MONATE_KURZ[monat - 1] + '</span>' +
+      (monat === jetzt ? '<span class="jetzt-marke">jetzt</span>' : '') +
+      (termine > 0 ? '<span class="monat-punkt" aria-hidden="true"></span>' : '');
 
-    html += '</ul></section>';
+    knopf.addEventListener('click', function () { zeigeMonat(monat); });
+    raster.appendChild(knopf);
   }
 
-  bereich.innerHTML = html;
+  zeigeMonat(jetzt);
+}
+
+function zeigeMonat(monat) {
+  const detail = document.getElementById('monat-detail');
+  if (!detail) return;
+  aktuellerMonat = monat;
+
+  document.querySelectorAll('.monat-knopf').forEach(function (knopf) {
+    knopf.setAttribute('aria-pressed', Number(knopf.dataset.monat) === monat ? 'true' : 'false');
+  });
+
+  const name = MONATE[monat - 1];
+  const kraeuter = kraeuterImMonat(monat);
+  const termine = angeboteImMonat(monat);
+
+  let html = '<h2>' + name + '</h2>' +
+    '<div class="monat-spalten">' +
+      '<div class="monat-kraeuter">' +
+        '<h3>Kräuter im ' + name + '</h3>' +
+        '<ul class="kraeuter">';
+
+  kraeuter.forEach(function (kraut) {
+    html += '<li>' +
+      '<span class="kraut-symbol">' + (SYMBOLE[kraut.symbol] || SYMBOLE.blatt) + '</span>' +
+      '<span><strong>' + schuetze(kraut.name) + '</strong><br>' + schuetze(kraut.info) + '</span>' +
+      '</li>';
+  });
+
+  html += '</ul></div>' +
+    '<div class="monat-termine">' +
+      '<h3>Termine im ' + name + '</h3>';
+
+  if (termine.length === 0) {
+    html += '<p class="kein-termin">In diesem Monat haben wir keine festen Termine. ' +
+      'Sie möchten trotzdem mit uns auf Kräutersuche gehen, zum Beispiel mit Ihrer Gruppe? ' +
+      '<a href="kontakt.html">Schreiben Sie uns gerne.</a></p>';
+  } else {
+    html += '<div class="raster raster--monat"></div>';
+  }
+
+  html += '</div></div>';
+  detail.innerHTML = html;
+
+  const raster = detail.querySelector('.raster--monat');
+  if (raster) {
+    termine.forEach(function (angebot) {
+      raster.appendChild(erstelleKarte(angebot));
+    });
+  }
+}
+
+/* Nach einer Buchung: Karten mit neuen freien Plätzen zeichnen. */
+function aktualisiereAnsicht() {
+  zeigeAngebote();
+  if (document.getElementById('monat-detail')) {
+    zeigeMonat(aktuellerMonat);
+  }
 }
 
 /* ---------- Start ---------- */
@@ -466,7 +645,8 @@ function zeigeKraeuterListe() {
 document.addEventListener('DOMContentLoaded', function () {
   initMenue();
   setzeSymbole();
+  initFilter();
   zeigeAngebote();
   initBuchung();
-  zeigeKraeuterListe();
+  initKalender();
 });

@@ -669,42 +669,161 @@ svg {
   outline: none;
 }
 
-/* ---------- Kräuter-Liste ---------- */
+/* ---------- Highlight 1: Filter ---------- */
 
-.monate {
+.filter-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin: 0 0 1.5rem;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-knopf {
+  padding: 0.5em 1.1em;
+  border: 2px solid var(--gruen-dunkel);
+  border-radius: 999px;
+  background: var(--weiss);
+  color: var(--gruen-dunkel);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.filter-knopf:hover {
+  background: var(--salbei-hell);
+  color: var(--gruen-tief);
+}
+
+.filter-knopf[aria-pressed='true'] {
+  background: var(--gruen-dunkel);
+  color: #fff;
+}
+
+.anzahl {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--braun-hell);
+  font-weight: 600;
+}
+
+/* ---------- Highlight 2: Kräuter-Jahreskalender ---------- */
+
+.monatsraster {
   display: grid;
-  gap: 1.25rem;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 2rem;
 }
 
 @media (min-width: 640px) {
-  .monate {
-    grid-template-columns: repeat(2, 1fr);
+  .monatsraster {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
 @media (min-width: 960px) {
-  .monate {
-    grid-template-columns: repeat(3, 1fr);
+  .monatsraster {
+    grid-template-columns: repeat(6, 1fr);
   }
 }
 
-.monat {
-  padding: 1.25rem;
+.monat-knopf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 4.5rem;
+  padding: 0.6rem 0.4rem 1rem;
+  border: 2px solid var(--linie);
+  border-radius: var(--rund);
+  background: var(--weiss);
+  color: var(--braun);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.monat-knopf:hover {
+  border-color: var(--salbei);
+  transform: translateY(-2px);
+}
+
+.monat-knopf--jetzt {
+  border-color: var(--honig);
+}
+
+.monat-knopf[aria-pressed='true'] {
+  background: var(--gruen-dunkel);
+  border-color: var(--gruen-dunkel);
+  color: #fff;
+}
+
+.monat-name {
+  font-family: var(--schrift-titel);
+  font-size: 1.2rem;
+}
+
+.monat-punkt {
+  position: absolute;
+  bottom: 0.45rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--honig);
+}
+
+.legende {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: -1.25rem 0 2rem;
+  font-size: 0.9rem;
+  color: var(--braun-hell);
+}
+
+.legende .monat-punkt {
+  position: static;
+  display: inline-block;
+}
+
+.monat-detail {
+  padding: 1.5rem;
   background: var(--weiss);
   border: 1px solid var(--linie);
   border-radius: var(--rund);
 }
 
-.monat--jetzt {
-  border: 2px solid var(--honig);
+.monat-detail h3 {
+  margin-top: 0;
 }
 
-.monat h2 {
-  font-size: 1.4rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+.monat-spalten {
+  display: grid;
+  gap: 2rem;
+}
+
+.monat-kraeuter .kraeuter {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  column-gap: 1.5rem;
+}
+
+.kein-termin {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: var(--salbei-hell);
+  border-radius: 10px;
 }
 
 .jetzt-marke {

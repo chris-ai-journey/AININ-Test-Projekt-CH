@@ -30,16 +30,20 @@
       <div class="innen">
         <h1>Kräuter-Kalender</h1>
         <p class="einleitung">
-          Was wächst wann? Hier sehen Sie für jeden Monat, welche Kräuter Sie rund um Ingolstadt sammeln können.
+          Was wächst wann? Wählen Sie einen Monat. Sie sehen dann, welche Kräuter Sie rund um Ingolstadt
+          sammeln können und welche Termine wir in diesem Monat anbieten.
         </p>
         <p class="hinweis-box">
           <strong>Bitte beachten:</strong> Sammeln Sie nur Pflanzen, die Sie sicher erkennen.
           Manche Kräuter haben giftige Doppelgänger. Auf unseren Wanderungen zeigen wir Ihnen die Unterschiede.
         </p>
 
-        <div id="kraeuter-liste" class="monate">
+        <div id="monatsraster" class="monatsraster" role="group" aria-label="Monat wählen">
           <noscript><p>Bitte schalten Sie JavaScript ein, um den Kräuter-Kalender zu sehen.</p></noscript>
         </div>
+        <p class="legende"><span class="monat-punkt" aria-hidden="true"></span> In diesem Monat gibt es Termine.</p>
+
+        <section id="monat-detail" class="monat-detail" aria-live="polite"></section>
       </div>
     </section>
   </main>

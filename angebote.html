@@ -34,70 +34,22 @@
           Wählen Sie einen Termin und klicken Sie auf „Buchen“.
         </p>
 
-        <div id="angebote" class="raster" aria-live="polite">
+        <div class="filter-leiste">
+          <div class="filter" role="group" aria-label="Angebote filtern">
+            <button type="button" class="filter-knopf" data-art="alle" aria-pressed="true">Alle</button>
+            <button type="button" class="filter-knopf" data-art="wanderung" aria-pressed="false">Wanderungen</button>
+            <button type="button" class="filter-knopf" data-art="seminar" aria-pressed="false">Seminare &amp; Workshops</button>
+            <button type="button" class="filter-knopf" data-art="retreat" aria-pressed="false">Retreats</button>
+          </div>
+          <p id="anzahl" class="anzahl" aria-live="polite"></p>
+        </div>
+
+        <div id="angebote" class="raster">
           <noscript><p>Bitte schalten Sie JavaScript ein, um die Angebote zu sehen.</p></noscript>
         </div>
       </div>
     </section>
   </main>
-
-  <dialog id="buchung" class="buchung" aria-labelledby="buchung-titel">
-    <div class="dialog-innen">
-      <button type="button" class="dialog-zu" data-schliessen aria-label="Fenster schließen">×</button>
-
-      <div id="buchung-formular-bereich">
-        <h2 id="buchung-titel">Platz buchen</h2>
-        <p id="buchung-angebot" class="buchung-angebot"></p>
-
-        <form id="buchung-formular" novalidate>
-          <div class="feld">
-            <label for="b-name">Name *</label>
-            <input type="text" id="b-name" name="name" autocomplete="name" aria-describedby="f-name">
-            <p class="fehler" id="f-name"></p>
-          </div>
-
-          <div class="feld">
-            <label for="b-email">E-Mail *</label>
-            <input type="email" id="b-email" name="email" autocomplete="email" aria-describedby="f-email">
-            <p class="fehler" id="f-email"></p>
-          </div>
-
-          <div class="feld">
-            <label for="b-telefon">Telefon (freiwillig)</label>
-            <input type="tel" id="b-telefon" name="telefon" autocomplete="tel">
-          </div>
-
-          <div class="feld">
-            <label for="b-personen">Anzahl Personen *</label>
-            <input type="number" id="b-personen" name="personen" min="1" step="1" value="1" inputmode="numeric" aria-describedby="f-personen">
-            <p class="fehler" id="f-personen"></p>
-          </div>
-
-          <div class="feld">
-            <label for="b-nachricht">Nachricht (freiwillig)</label>
-            <textarea id="b-nachricht" name="nachricht" rows="3" placeholder="z. B. Fragen, Ernährungswünsche"></textarea>
-          </div>
-
-          <div class="feld feld--haken">
-            <label for="b-einverstanden">
-              <input type="checkbox" id="b-einverstanden" name="einverstanden" aria-describedby="f-einverstanden">
-              <span>Ich bin einverstanden, dass meine Angaben für die Buchung verwendet werden. *</span>
-            </label>
-            <p class="fehler" id="f-einverstanden"></p>
-          </div>
-
-          <p class="hinweis">* Pflichtfeld. Nach dem Absenden öffnet sich Ihr E-Mail-Programm mit einer fertigen Buchungsanfrage.</p>
-
-          <p class="knopf-reihe">
-            <button type="submit" class="knopf">Buchung absenden</button>
-            <button type="button" class="knopf knopf--hell" data-schliessen>Abbrechen</button>
-          </p>
-        </form>
-      </div>
-
-      <div id="buchung-bestaetigung" hidden></div>
-    </div>
-  </dialog>
 
   <footer class="fuss">
     <div class="innen fuss-innen">
