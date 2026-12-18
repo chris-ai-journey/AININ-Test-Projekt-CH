@@ -750,23 +750,20 @@ svg {
   background: var(--weiss);
   color: var(--braun);
   font: inherit;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s, transform 0.15s;
 }
 
 .monat-knopf:hover {
   border-color: var(--salbei);
+  background: var(--salbei-hell);
+  color: var(--braun);
   transform: translateY(-2px);
 }
 
 .monat-knopf--jetzt {
   border-color: var(--honig);
-}
-
-.monat-knopf[aria-pressed='true'] {
-  background: var(--gruen-dunkel);
-  border-color: var(--gruen-dunkel);
-  color: #fff;
 }
 
 .monat-name {
@@ -797,11 +794,31 @@ svg {
   display: inline-block;
 }
 
+.monate-liste {
+  display: grid;
+  gap: 1.5rem;
+}
+
 .monat-detail {
   padding: 1.5rem;
   background: var(--weiss);
   border: 1px solid var(--linie);
   border-radius: var(--rund);
+  scroll-margin-top: 6rem;
+}
+
+.monat-detail--jetzt {
+  border: 2px solid var(--honig);
+}
+
+.monat-detail h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.monat-detail h2:focus {
+  outline: none;
 }
 
 .monat-detail h3 {

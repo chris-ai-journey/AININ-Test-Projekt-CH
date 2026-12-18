@@ -55,12 +55,13 @@ Die meisten Besucher kommen vermutlich mit dem Handy. Die Website muss deshalb a
 
 **Highlight 2: Kräuter-Jahreskalender** (Seite Kräuter-Kalender)
 
-- 12 Monatsfelder, Januar bis Dezember.
-- Beim Öffnen ist der aktuelle Monat ausgewählt.
-- Ein Klick auf einen Monat zeigt darunter:
+- Die Seite zeigt **alle 12 Monate untereinander**, beginnend mit dem aktuellen Monat (z. B. Dezember, Januar, …, November). Jeder Monat zeigt:
   - welche Kräuter in diesem Monat gesammelt werden können, jeweils mit Name, Symbol und einem Satz dazu,
   - welche Angebote in diesem Monat stattfinden, mit Knopf „Buchen“.
-- Monate mit Angeboten sind im Kalender mit einem kleinen Punkt markiert.
+- Der aktuelle Monat ist mit „jetzt“ und einem farbigen Rand markiert.
+- **Filter** oben: „Alle Monate“ (Standard), „Aktueller Monat (…)“ und „Folgemonat (…)“, jeweils mit Monatsnamen.
+- **Sprungleiste**: 12 Monatsfelder in derselben Reihenfolge. Ein Klick springt zum Monat. Ist der Monat durch den Filter versteckt, wird vorher auf „Alle Monate“ umgestellt.
+- Monate mit Angeboten sind in der Sprungleiste mit einem kleinen Punkt markiert.
 - Gibt es in einem Monat keine Angebote, steht dort ein freundlicher Hinweis mit Link zur Kontaktseite.
 
 ### Bewusst nicht
@@ -211,7 +212,9 @@ Die Website ist fertig, wenn alle Punkte erfüllt sind:
 
 **Highlight 2: Kräuter-Kalender**
 
-- [ ] Beim Öffnen ist der aktuelle Monat ausgewählt.
+- [ ] Beim Öffnen sind alle 12 Monate zu sehen, beginnend mit dem aktuellen Monat.
+- [ ] „Aktueller Monat“ zeigt nur den aktuellen, „Folgemonat“ nur den nächsten Monat, „Alle Monate“ wieder alle.
 - [ ] Jeder der 12 Monate zeigt mindestens ein Kraut.
-- [ ] Monate mit Angeboten haben einen Punkt. Die Angebote des Monats erscheinen darunter und lassen sich von dort buchen.
+- [ ] Monate mit Angeboten haben in der Sprungleiste einen Punkt. Ein Klick springt zum Monat, auch wenn gerade ein Filter aktiv ist.
+- [ ] Die Angebote jedes Monats erscheinen bei diesem Monat und lassen sich von dort buchen. Nach einer Buchung bleibt der Filter erhalten.
 - [ ] Ein Monat ohne Angebote zeigt einen Hinweis mit Link zur Kontaktseite.

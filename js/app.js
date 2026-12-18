@@ -251,7 +251,7 @@ function zeigeAngebote() {
       '<a href="kontakt.html">Fragen Sie uns gerne nach einem Termin.</a></p>';
   }
 
-  document.querySelectorAll('.filter-knopf').forEach(function (knopf) {
+  document.querySelectorAll('.filter-knopf[data-art]').forEach(function (knopf) {
     knopf.setAttribute('aria-pressed', knopf.dataset.art === aktiverFilter ? 'true' : 'false');
   });
 
@@ -266,7 +266,7 @@ function zeigeAngebote() {
 let aktiverFilter = 'alle';
 
 function initFilter() {
-  const knoepfe = document.querySelectorAll('.filter-knopf');
+  const knoepfe = document.querySelectorAll('.filter-knopf[data-art]');
   if (knoepfe.length === 0) return;
 
   // Filter aus der Adresse übernehmen, z. B. angebote.html?art=retreat
@@ -539,7 +539,19 @@ function sendeBuchung(ereignis) {
 
 const MONATE_KURZ = ['Jan', 'Feb', 'März', 'Apr', 'Mai', 'Juni', 'Juli', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
 
-let aktuellerMonat = new Date().getMonth() + 1;
+const JETZT_MONAT = new Date().getMonth() + 1;
+const FOLGE_MONAT = JETZT_MONAT % 12 + 1;
+
+let aktiverZeitraum = 'alle';
+
+/* 12 Monatsnummern ab dem aktuellen Monat, z. B. [12, 1, 2, ..., 11] */
+function monatsReihenfolge() {
+  const liste = [];
+  for (let i = 0; i < 12; i++) {
+    liste.push((JETZT_MONAT - 1 + i) % 12 + 1);
+  }
+  return liste;
+}
 
 function angeboteImMonat(monat) {
   return ANGEBOTE
@@ -553,50 +565,94 @@ function kraeuterImMonat(monat) {
 
 function initKalender() {
   const raster = document.getElementById('monatsraster');
-  if (!raster) return;
+  const liste = document.getElementById('monate-liste');
+  if (!raster || !liste) return;
 
-  const jetzt = new Date().getMonth() + 1;
+  // Filterknöpfe: Texte mit Monatsnamen, Klicks
+  document.querySelectorAll('.filter-knopf[data-zeitraum]').forEach(function (knopf) {
+    if (knopf.dataset.zeitraum === 'aktuell') knopf.textContent = 'Aktueller Monat (' + MONATE[JETZT_MONAT - 1] + ')';
+    if (knopf.dataset.zeitraum === 'folge') knopf.textContent = 'Folgemonat (' + MONATE[FOLGE_MONAT - 1] + ')';
+    knopf.addEventListener('click', function () {
+      aktiverZeitraum = knopf.dataset.zeitraum;
+      zeigeKalender();
+    });
+  });
+
+  // Sprungleiste: 12 Monate ab dem aktuellen Monat
   raster.innerHTML = '';
-
-  for (let monat = 1; monat <= 12; monat++) {
+  monatsReihenfolge().forEach(function (monat) {
     const termine = angeboteImMonat(monat).length;
-    const knopf = document.createElement('button');
-    knopf.type = 'button';
-    knopf.className = 'monat-knopf' + (monat === jetzt ? ' monat-knopf--jetzt' : '');
-    knopf.dataset.monat = monat;
-    knopf.setAttribute('aria-pressed', 'false');
+    const istJetzt = monat === JETZT_MONAT;
+    const link = document.createElement('a');
+    link.href = '#monat-' + monat;
+    link.className = 'monat-knopf' + (istJetzt ? ' monat-knopf--jetzt' : '');
+    link.dataset.monat = monat;
 
     let beschreibung = MONATE[monat - 1];
     if (termine > 0) beschreibung += ', ' + (termine === 1 ? '1 Termin' : termine + ' Termine');
-    if (monat === jetzt) beschreibung += ', aktueller Monat';
-    knopf.setAttribute('aria-label', beschreibung);
+    if (istJetzt) beschreibung += ', aktueller Monat';
+    link.setAttribute('aria-label', beschreibung);
 
-    knopf.innerHTML =
+    link.innerHTML =
       '<span class="monat-name">' + MONATE_KURZ[monat - 1] + '</span>' +
-      (monat === jetzt ? '<span class="jetzt-marke">jetzt</span>' : '') +
+      (istJetzt ? '<span class="jetzt-marke">jetzt</span>' : '') +
       (termine > 0 ? '<span class="monat-punkt" aria-hidden="true"></span>' : '');
 
-    knopf.addEventListener('click', function () { zeigeMonat(monat); });
-    raster.appendChild(knopf);
-  }
-
-  zeigeMonat(jetzt);
-}
-
-function zeigeMonat(monat) {
-  const detail = document.getElementById('monat-detail');
-  if (!detail) return;
-  aktuellerMonat = monat;
-
-  document.querySelectorAll('.monat-knopf').forEach(function (knopf) {
-    knopf.setAttribute('aria-pressed', Number(knopf.dataset.monat) === monat ? 'true' : 'false');
+    link.addEventListener('click', function (ereignis) {
+      ereignis.preventDefault();
+      springeZuMonat(monat);
+    });
+    raster.appendChild(link);
   });
 
+  zeigeKalender();
+}
+
+/* Zeigt alle Monate, nur den aktuellen oder nur den Folgemonat. */
+function zeigeKalender() {
+  const liste = document.getElementById('monate-liste');
+  if (!liste) return;
+
+  let monate = monatsReihenfolge();
+  if (aktiverZeitraum === 'aktuell') monate = [JETZT_MONAT];
+  if (aktiverZeitraum === 'folge') monate = [FOLGE_MONAT];
+
+  liste.innerHTML = '';
+  monate.forEach(function (monat) {
+    liste.appendChild(erstelleMonatAbschnitt(monat));
+  });
+
+  document.querySelectorAll('.filter-knopf[data-zeitraum]').forEach(function (knopf) {
+    knopf.setAttribute('aria-pressed', knopf.dataset.zeitraum === aktiverZeitraum ? 'true' : 'false');
+  });
+}
+
+/* Sprung aus der Sprungleiste. Ist der Monat versteckt, erst auf „Alle Monate“ umstellen. */
+function springeZuMonat(monat) {
+  if (!document.getElementById('monat-' + monat)) {
+    aktiverZeitraum = 'alle';
+    zeigeKalender();
+  }
+  const abschnitt = document.getElementById('monat-' + monat);
+  const ueberschrift = document.getElementById('monat-titel-' + monat);
+  abschnitt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  ueberschrift.focus({ preventScroll: true });
+}
+
+/* Baut den Abschnitt eines Monats: Kräuter und Termine. */
+function erstelleMonatAbschnitt(monat) {
   const name = MONATE[monat - 1];
   const kraeuter = kraeuterImMonat(monat);
   const termine = angeboteImMonat(monat);
+  const istJetzt = monat === JETZT_MONAT;
 
-  let html = '<h2>' + name + '</h2>' +
+  const detail = document.createElement('section');
+  detail.className = 'monat-detail' + (istJetzt ? ' monat-detail--jetzt' : '');
+  detail.id = 'monat-' + monat;
+  detail.setAttribute('aria-labelledby', 'monat-titel-' + monat);
+
+  let html = '<h2 id="monat-titel-' + monat + '" tabindex="-1">' + name +
+      (istJetzt ? ' <span class="jetzt-marke">jetzt</span>' : '') + '</h2>' +
     '<div class="monat-spalten">' +
       '<div class="monat-kraeuter">' +
         '<h3>Kräuter im ' + name + '</h3>' +
@@ -630,14 +686,13 @@ function zeigeMonat(monat) {
       raster.appendChild(erstelleKarte(angebot));
     });
   }
+  return detail;
 }
 
 /* Nach einer Buchung: Karten mit neuen freien Plätzen zeichnen. */
 function aktualisiereAnsicht() {
   zeigeAngebote();
-  if (document.getElementById('monat-detail')) {
-    zeigeMonat(aktuellerMonat);
-  }
+  zeigeKalender();
 }
 
 /* ---------- Start ---------- */

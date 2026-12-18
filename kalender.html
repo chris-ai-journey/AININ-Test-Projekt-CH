@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kräuter-Kalender – Herbal Experience</title>
   <meta name="description" content="Welche Kräuter kann man wann sammeln? Der Kräuter-Kalender von Herbal Experience für alle 12 Monate.">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body data-seite="kalender">
 
@@ -30,20 +30,28 @@
       <div class="innen">
         <h1>Kräuter-Kalender</h1>
         <p class="einleitung">
-          Was wächst wann? Wählen Sie einen Monat. Sie sehen dann, welche Kräuter Sie rund um Ingolstadt
-          sammeln können und welche Termine wir in diesem Monat anbieten.
+          Was wächst wann? Hier sehen Sie das ganze Jahr: für jeden Monat die Kräuter, die Sie rund um Ingolstadt
+          sammeln können, und unsere Termine dazu.
         </p>
         <p class="hinweis-box">
           <strong>Bitte beachten:</strong> Sammeln Sie nur Pflanzen, die Sie sicher erkennen.
           Manche Kräuter haben giftige Doppelgänger. Auf unseren Wanderungen zeigen wir Ihnen die Unterschiede.
         </p>
 
-        <div id="monatsraster" class="monatsraster" role="group" aria-label="Monat wählen">
-          <noscript><p>Bitte schalten Sie JavaScript ein, um den Kräuter-Kalender zu sehen.</p></noscript>
+        <div class="filter-leiste">
+          <div class="filter" role="group" aria-label="Zeitraum wählen">
+            <button type="button" class="filter-knopf" data-zeitraum="alle" aria-pressed="true">Alle Monate</button>
+            <button type="button" class="filter-knopf" data-zeitraum="aktuell" aria-pressed="false">Aktueller Monat</button>
+            <button type="button" class="filter-knopf" data-zeitraum="folge" aria-pressed="false">Folgemonat</button>
+          </div>
         </div>
+
+        <nav id="monatsraster" class="monatsraster" aria-label="Zu einem Monat springen">
+          <noscript><p>Bitte schalten Sie JavaScript ein, um den Kräuter-Kalender zu sehen.</p></noscript>
+        </nav>
         <p class="legende"><span class="monat-punkt" aria-hidden="true"></span> In diesem Monat gibt es Termine.</p>
 
-        <section id="monat-detail" class="monat-detail" aria-live="polite"></section>
+        <div id="monate-liste" class="monate-liste"></div>
       </div>
     </section>
   </main>
@@ -56,7 +64,7 @@
     </div>
   </footer>
 
-  <script src="js/daten.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/daten.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>
