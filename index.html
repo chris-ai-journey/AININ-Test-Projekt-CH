@@ -3,9 +3,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hallo</title>
+  <title>Herbal Experience – Kräuterwanderungen, Seminare und Retreats in Ingolstadt</title>
+  <meta name="description" content="Kräuterwanderungen, Kräuter-Seminare, Workshops und Retreats rund um Ingolstadt.">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <h1>Hallo</h1>
+<body data-seite="start">
+
+  <header class="kopf">
+    <div class="innen kopf-innen">
+      <a class="logo" href="index.html"><span class="logo-symbol" data-symbol="blatt"></span>Herbal Experience</a>
+      <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptmenue">Menü</button>
+      <nav id="hauptmenue" class="menue" aria-label="Hauptmenü">
+        <ul>
+          <li><a href="index.html" data-seite="start">Start</a></li>
+          <li><a href="angebote.html" data-seite="angebote">Angebote</a></li>
+          <li><a href="kalender.html" data-seite="kalender">Kräuter-Kalender</a></li>
+          <li><a href="ueber-uns.html" data-seite="ueber-uns">Über uns</a></li>
+          <li><a href="kontakt.html" data-seite="kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="held">
+      <div class="innen held-innen">
+        <div>
+          <h1>Kräuter mit allen Sinnen erleben</h1>
+          <p class="einleitung">
+            Wir zeigen Ihnen die Kräuter rund um Ingolstadt: draußen auf Wanderungen,
+            in der Werkstatt bei Seminaren und Workshops und bei Retreats zum Durchatmen.
+            Sie brauchen kein Vorwissen, nur Neugier.
+          </p>
+          <p class="knopf-reihe">
+            <a class="knopf" href="angebote.html">Zu den Angeboten</a>
+            <a class="knopf knopf--hell" href="kalender.html">Zum Kräuter-Kalender</a>
+          </p>
+        </div>
+        <span class="held-symbol" data-symbol="kraeuterbund"></span>
+      </div>
+    </section>
+
+    <section class="abschnitt">
+      <div class="innen">
+        <h2>Unsere Angebote</h2>
+        <p class="einleitung">Drei Wege in die Welt der Kräuter. Wählen Sie, was zu Ihnen passt.</p>
+        <div class="kacheln">
+          <a class="kachel" href="angebote.html">
+            <span class="kachel-symbol" data-symbol="weg"></span>
+            <h3>Kräuterwanderungen</h3>
+            <p>Ein paar Stunden draußen in Auwald, Wiese und Feld. Wir erkennen, sammeln und probieren.</p>
+            <span class="kachel-link">Wanderungen ansehen →</span>
+          </a>
+          <a class="kachel" href="angebote.html">
+            <span class="kachel-symbol" data-symbol="kraeuterbund"></span>
+            <h3>Seminare &amp; Workshops</h3>
+            <p>Selbst machen: kochen, Salben rühren, Tee mischen. Mit Wissen zum Mitnehmen.</p>
+            <span class="kachel-link">Seminare ansehen →</span>
+          </a>
+          <a class="kachel" href="angebote.html">
+            <span class="kachel-symbol" data-symbol="haus"></span>
+            <h3>Retreats</h3>
+            <p>Mehrere Tage mit Übernachtung. Kräuter, Ruhe und Natur für Körper und Kopf.</p>
+            <span class="kachel-link">Retreats ansehen →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt--hell">
+      <div class="innen">
+        <h2>Was wächst gerade?</h2>
+        <p class="einleitung">
+          Jeder Monat hat seine Kräuter. Im Kräuter-Kalender sehen Sie, was Sie wann sammeln können.
+        </p>
+        <p><a class="knopf knopf--hell" href="kalender.html">Kräuter-Kalender öffnen</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <div class="innen fuss-innen">
+      <p><strong>Herbal Experience</strong><br>Kräuter erleben rund um Ingolstadt</p>
+      <p><a href="mailto:herbal-experience@gmail.com">herbal-experience@gmail.com</a></p>
+      <p><a href="kontakt.html#impressum">Impressum</a> · <a href="kontakt.html#datenschutz">Datenschutz</a></p>
+    </div>
+  </footer>
+
+  <script src="js/daten.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

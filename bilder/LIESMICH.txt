@@ -1,0 +1,12 @@
+Eigene Fotos für die Angebotskarten
+
+So geht es:
+1. Foto im Format JPG speichern.
+2. Die Datei genau so nennen wie die "id" des Angebots in js/daten.js, mit der Endung .jpg.
+   Beispiel: bilder/wanderung-baerlauch.jpg
+3. Website im Browser neu laden (Taste F5).
+
+Das Foto erscheint dann automatisch auf der Karte.
+Gibt es kein Foto, zeigt die Karte das gezeichnete Symbol.
+
+Tipp: Querformat, ungefähr 1200 x 675 Pixel, kleiner als 300 KB.

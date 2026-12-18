@@ -1,0 +1,770 @@
+/* Aussehen der Website Herbal Experience – Stil: natürlich und warm */
+
+:root {
+  --salbei: #7d9471;
+  --salbei-hell: #e3ecdc;
+  --gruen-dunkel: #4f6146;
+  --gruen-tief: #3d4c36;
+  --creme: #faf6ee;
+  --creme-dunkel: #f1e9da;
+  --weiss: #fffdf8;
+  --braun: #5b4636;
+  --braun-hell: #8a7260;
+  --honig: #d9a441;
+  --honig-hell: #f6e7c4;
+  --rost: #a4462f;
+  --linie: #e2d8c6;
+
+  --schrift-titel: Georgia, 'Times New Roman', serif;
+  --schrift-text: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --rund: 14px;
+  --schatten: 0 2px 10px rgba(91, 70, 54, 0.08);
+  --breite: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--braun);
+  font-family: var(--schrift-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--schrift-titel);
+  color: var(--gruen-tief);
+  line-height: 1.25;
+  font-weight: normal;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin: 0 0 0.5em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  margin: 0 0 0.6em;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin: 0.3em 0 0.4em;
+}
+
+a {
+  color: var(--gruen-dunkel);
+}
+
+a:hover {
+  color: var(--gruen-tief);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--honig);
+  outline-offset: 2px;
+}
+
+.innen {
+  width: 100%;
+  max-width: var(--breite);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.abschnitt {
+  padding: 3rem 0;
+}
+
+.abschnitt--hell {
+  background: var(--weiss);
+  border-top: 1px solid var(--linie);
+  border-bottom: 1px solid var(--linie);
+}
+
+.einleitung {
+  max-width: 44rem;
+  font-size: 1.125rem;
+}
+
+/* ---------- Knöpfe ---------- */
+
+.knopf {
+  display: inline-block;
+  padding: 0.7em 1.4em;
+  border: 2px solid var(--gruen-dunkel);
+  border-radius: 999px;
+  background: var(--gruen-dunkel);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.knopf:hover {
+  background: var(--gruen-tief);
+  border-color: var(--gruen-tief);
+  color: #fff;
+}
+
+.knopf--hell {
+  background: transparent;
+  color: var(--gruen-dunkel);
+}
+
+.knopf--hell:hover {
+  background: var(--salbei-hell);
+  color: var(--gruen-tief);
+}
+
+.knopf:disabled {
+  background: var(--creme-dunkel);
+  border-color: var(--linie);
+  color: var(--braun-hell);
+  cursor: not-allowed;
+}
+
+.knopf-reihe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- Kopf und Menü ---------- */
+
+.kopf {
+  background: var(--weiss);
+  border-bottom: 1px solid var(--linie);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.kopf-innen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--schrift-titel);
+  font-size: 1.35rem;
+  color: var(--gruen-tief);
+  text-decoration: none;
+}
+
+.logo-symbol {
+  width: 2.2rem;
+  height: 2.2rem;
+  color: var(--salbei);
+  flex: none;
+}
+
+.menue-knopf {
+  display: none;
+  padding: 0.45em 1em;
+  border: 2px solid var(--gruen-dunkel);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gruen-dunkel);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.menue ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.menue a {
+  display: block;
+  padding: 0.45em 0.9em;
+  border-radius: 999px;
+  color: var(--braun);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.menue a:hover {
+  background: var(--salbei-hell);
+  color: var(--gruen-tief);
+}
+
+.menue a[aria-current='page'] {
+  background: var(--gruen-dunkel);
+  color: #fff;
+}
+
+/* Auf schmalen Bildschirmen: Menü einklappen (nur wenn JavaScript läuft) */
+@media (max-width: 759px) {
+  .js-aktiv .menue-knopf {
+    display: inline-block;
+  }
+
+  .js-aktiv .menue {
+    display: none;
+    width: 100%;
+  }
+
+  .js-aktiv .menue.offen {
+    display: block;
+  }
+
+  .js-aktiv .menue ul {
+    flex-direction: column;
+    padding: 0.5rem 0;
+  }
+
+  .js-aktiv .menue a {
+    padding: 0.7em 1em;
+  }
+}
+
+/* ---------- Fuß ---------- */
+
+.fuss {
+  background: var(--gruen-tief);
+  color: #f3efe6;
+  margin-top: 3rem;
+}
+
+.fuss-innen {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.fuss p {
+  margin: 0;
+}
+
+.fuss a {
+  color: #fff;
+}
+
+/* ---------- Startseite ---------- */
+
+.held {
+  padding: 3.5rem 0 3rem;
+  background: linear-gradient(180deg, var(--salbei-hell) 0%, var(--creme) 100%);
+}
+
+.held-innen {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.held-symbol {
+  width: min(220px, 50vw);
+  height: min(220px, 50vw);
+  color: var(--salbei);
+  justify-self: center;
+}
+
+.held .einleitung {
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 760px) {
+  .held-innen {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+.kacheln {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .kacheln {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.kachel {
+  display: block;
+  padding: 1.5rem;
+  background: var(--weiss);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund);
+  box-shadow: var(--schatten);
+  color: var(--braun);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.kachel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(91, 70, 54, 0.14);
+  color: var(--braun);
+}
+
+.kachel-symbol {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  color: var(--salbei);
+  margin-bottom: 0.75rem;
+}
+
+.kachel p {
+  margin: 0 0 0.75rem;
+}
+
+.kachel-link {
+  color: var(--gruen-dunkel);
+  font-weight: 600;
+}
+
+/* ---------- Angebotskarten ---------- */
+
+.raster {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .raster {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .raster {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.karte {
+  display: flex;
+  flex-direction: column;
+  background: var(--weiss);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund);
+  box-shadow: var(--schatten);
+  overflow: hidden;
+}
+
+.karte-bild {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--salbei-hell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.karte--seminar .karte-bild {
+  background: var(--honig-hell);
+}
+
+.karte--retreat .karte-bild {
+  background: #ead9cc;
+}
+
+.karte-symbol {
+  width: 38%;
+  height: 70%;
+  color: var(--gruen-dunkel);
+}
+
+.karte--seminar .karte-symbol {
+  color: #8a6418;
+}
+
+.karte--retreat .karte-symbol {
+  color: #7a4a33;
+}
+
+.karte-bild img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.karte-inhalt {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem;
+}
+
+.karte-text {
+  margin: 0 0 1rem;
+}
+
+.marke {
+  align-self: flex-start;
+  padding: 0.15em 0.75em;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--salbei-hell);
+  color: var(--gruen-tief);
+}
+
+.marke--seminar {
+  background: var(--honig-hell);
+  color: #6b4e12;
+}
+
+.marke--retreat {
+  background: #ead9cc;
+  color: #5b3a26;
+}
+
+.fakten {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.fakten div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--linie);
+}
+
+.fakten dt {
+  font-weight: 600;
+}
+
+.fakten dd {
+  margin: 0;
+}
+
+.plaetze {
+  margin-top: auto;
+  margin-bottom: 1rem;
+}
+
+.plaetze-balken {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--creme-dunkel);
+  overflow: hidden;
+}
+
+.plaetze-balken span {
+  display: block;
+  height: 100%;
+  background: var(--salbei);
+  border-radius: 999px;
+}
+
+.plaetze--wenig .plaetze-balken span {
+  background: var(--honig);
+}
+
+.plaetze-text {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.plaetze--wenig .plaetze-text {
+  color: #8a5a10;
+}
+
+.karte--ausgebucht .plaetze-text {
+  color: var(--rost);
+}
+
+.karte--ausgebucht .karte-bild {
+  filter: grayscale(0.6);
+}
+
+.karte-knopf {
+  align-self: flex-start;
+}
+
+/* ---------- Buchungsfenster ---------- */
+
+.buchung {
+  width: min(560px, calc(100% - 1.5rem));
+  max-height: calc(100% - 1.5rem);
+  padding: 0;
+  border: none;
+  border-radius: var(--rund);
+  background: var(--weiss);
+  color: var(--braun);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.buchung::backdrop {
+  background: rgba(61, 76, 54, 0.55);
+}
+
+.dialog-innen {
+  position: relative;
+  padding: 1.75rem 1.5rem 1.5rem;
+}
+
+.dialog-zu {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--braun);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dialog-zu:hover {
+  background: var(--creme-dunkel);
+}
+
+.buchung h2 {
+  padding-right: 2.5rem;
+}
+
+.buchung-angebot {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--salbei-hell);
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.feld {
+  margin-bottom: 1rem;
+}
+
+.feld label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.feld input[type='text'],
+.feld input[type='email'],
+.feld input[type='tel'],
+.feld input[type='number'],
+.feld textarea {
+  width: 100%;
+  padding: 0.6em 0.75em;
+  border: 1px solid #c9bba4;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--braun);
+  font: inherit;
+}
+
+.feld input[type='number'] {
+  max-width: 8rem;
+}
+
+.feld textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.feld [aria-invalid='true'] {
+  border-color: var(--rost);
+  outline-color: var(--rost);
+}
+
+.feld--haken label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-weight: normal;
+}
+
+.feld--haken input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+  flex: none;
+  accent-color: var(--gruen-dunkel);
+}
+
+.fehler {
+  margin: 0.25rem 0 0;
+  color: var(--rost);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.fehler:empty {
+  display: none;
+}
+
+.hinweis {
+  font-size: 0.9rem;
+  color: var(--braun-hell);
+}
+
+.bestaetigung-symbol {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  color: var(--honig);
+  margin-bottom: 0.5rem;
+}
+
+#bestaetigung-titel:focus {
+  outline: none;
+}
+
+/* ---------- Kräuter-Liste ---------- */
+
+.monate {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .monate {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .monate {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.monat {
+  padding: 1.25rem;
+  background: var(--weiss);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund);
+}
+
+.monat--jetzt {
+  border: 2px solid var(--honig);
+}
+
+.monat h2 {
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.jetzt-marke {
+  padding: 0.1em 0.6em;
+  border-radius: 999px;
+  background: var(--honig-hell);
+  color: #6b4e12;
+  font-family: var(--schrift-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.kraeuter {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kraeuter li {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--linie);
+  font-size: 0.95rem;
+}
+
+.kraut-symbol {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  color: var(--salbei);
+}
+
+.hinweis-box {
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
+  background: var(--honig-hell);
+  border-left: 4px solid var(--honig);
+  border-radius: 8px;
+}
+
+/* ---------- Textseiten ---------- */
+
+.text-spalte {
+  max-width: 44rem;
+}
+
+.platzhalter {
+  padding: 1rem 1.25rem;
+  background: var(--creme-dunkel);
+  border: 2px dashed #c9bba4;
+  border-radius: 8px;
+}
+
+.kontakt-liste {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+}
+
+.kontakt-liste li {
+  padding: 0.5rem 0;
+}

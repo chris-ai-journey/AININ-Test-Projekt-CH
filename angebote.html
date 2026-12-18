@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angebote – Herbal Experience</title>
+  <meta name="description" content="Alle Kräuterwanderungen, Seminare, Workshops und Retreats von Herbal Experience mit Terminen und Buchung.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-seite="angebote">
+
+  <header class="kopf">
+    <div class="innen kopf-innen">
+      <a class="logo" href="index.html"><span class="logo-symbol" data-symbol="blatt"></span>Herbal Experience</a>
+      <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptmenue">Menü</button>
+      <nav id="hauptmenue" class="menue" aria-label="Hauptmenü">
+        <ul>
+          <li><a href="index.html" data-seite="start">Start</a></li>
+          <li><a href="angebote.html" data-seite="angebote">Angebote</a></li>
+          <li><a href="kalender.html" data-seite="kalender">Kräuter-Kalender</a></li>
+          <li><a href="ueber-uns.html" data-seite="ueber-uns">Über uns</a></li>
+          <li><a href="kontakt.html" data-seite="kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="abschnitt">
+      <div class="innen">
+        <h1>Unsere Angebote</h1>
+        <p class="einleitung">
+          Wanderungen, Seminare und Workshops sowie Retreats rund um Ingolstadt.
+          Wählen Sie einen Termin und klicken Sie auf „Buchen“.
+        </p>
+
+        <div id="angebote" class="raster" aria-live="polite">
+          <noscript><p>Bitte schalten Sie JavaScript ein, um die Angebote zu sehen.</p></noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="buchung" class="buchung" aria-labelledby="buchung-titel">
+    <div class="dialog-innen">
+      <button type="button" class="dialog-zu" data-schliessen aria-label="Fenster schließen">×</button>
+
+      <div id="buchung-formular-bereich">
+        <h2 id="buchung-titel">Platz buchen</h2>
+        <p id="buchung-angebot" class="buchung-angebot"></p>
+
+        <form id="buchung-formular" novalidate>
+          <div class="feld">
+            <label for="b-name">Name *</label>
+            <input type="text" id="b-name" name="name" autocomplete="name" aria-describedby="f-name">
+            <p class="fehler" id="f-name"></p>
+          </div>
+
+          <div class="feld">
+            <label for="b-email">E-Mail *</label>
+            <input type="email" id="b-email" name="email" autocomplete="email" aria-describedby="f-email">
+            <p class="fehler" id="f-email"></p>
+          </div>
+
+          <div class="feld">
+            <label for="b-telefon">Telefon (freiwillig)</label>
+            <input type="tel" id="b-telefon" name="telefon" autocomplete="tel">
+          </div>
+
+          <div class="feld">
+            <label for="b-personen">Anzahl Personen *</label>
+            <input type="number" id="b-personen" name="personen" min="1" step="1" value="1" inputmode="numeric" aria-describedby="f-personen">
+            <p class="fehler" id="f-personen"></p>
+          </div>
+
+          <div class="feld">
+            <label for="b-nachricht">Nachricht (freiwillig)</label>
+            <textarea id="b-nachricht" name="nachricht" rows="3" placeholder="z. B. Fragen, Ernährungswünsche"></textarea>
+          </div>
+
+          <div class="feld feld--haken">
+            <label for="b-einverstanden">
+              <input type="checkbox" id="b-einverstanden" name="einverstanden" aria-describedby="f-einverstanden">
+              <span>Ich bin einverstanden, dass meine Angaben für die Buchung verwendet werden. *</span>
+            </label>
+            <p class="fehler" id="f-einverstanden"></p>
+          </div>
+
+          <p class="hinweis">* Pflichtfeld. Nach dem Absenden öffnet sich Ihr E-Mail-Programm mit einer fertigen Buchungsanfrage.</p>
+
+          <p class="knopf-reihe">
+            <button type="submit" class="knopf">Buchung absenden</button>
+            <button type="button" class="knopf knopf--hell" data-schliessen>Abbrechen</button>
+          </p>
+        </form>
+      </div>
+
+      <div id="buchung-bestaetigung" hidden></div>
+    </div>
+  </dialog>
+
+  <footer class="fuss">
+    <div class="innen fuss-innen">
+      <p><strong>Herbal Experience</strong><br>Kräuter erleben rund um Ingolstadt</p>
+      <p><a href="mailto:herbal-experience@gmail.com">herbal-experience@gmail.com</a></p>
+      <p><a href="kontakt.html#impressum">Impressum</a> · <a href="kontakt.html#datenschutz">Datenschutz</a></p>
+    </div>
+  </footer>
+
+  <script src="js/daten.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
