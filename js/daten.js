@@ -155,7 +155,11 @@ const KRAEUTER = [
   },
   { name: 'Vogelmiere', monate: [1, 2, 3, 4, 10, 11, 12], info: 'Wächst sogar im Winter. Schmeckt frisch wie junger Mais, gut im Salat.', symbol: 'blatt' },
   { name: 'Fichte', monate: [1, 2, 11, 12], info: 'Nadeln und Harz duften nach Wald. Gut für Tee und zum Räuchern.', symbol: 'kraeuterbund' },
-  { name: 'Wacholder', monate: [1, 2, 9, 10, 11, 12], info: 'Die blauen Beeren würzen Kraut und Wild. Nur reife, dunkle Beeren sammeln.', symbol: 'beere' },
+  {
+    name: 'Wacholder', monate: [1, 2, 9, 10, 11, 12],
+    info: 'Die blauen Beeren würzen Kraut und Wild. Nur reife, dunkle Beeren sammeln.', symbol: 'beere',
+    foto: 'bilder/wacholder.jpg'
+  },
   { name: 'Huflattich', monate: [2, 3, 4], info: 'Einer der ersten Frühlingsboten. Die gelben Blüten erscheinen vor den Blättern.', symbol: 'bluete' },
   { name: 'Bärlauch', monate: [3, 4, 5], info: 'Riecht nach Knoblauch und wächst in feuchten Wäldern. Vorsicht: nicht mit Maiglöckchen verwechseln.', symbol: 'blatt' },
   { name: 'Brennnessel', monate: [3, 4, 5, 6, 7, 8, 9], info: 'Reich an Eisen und Eiweiß. Junge Triebe schmecken wie Spinat.', symbol: 'blatt' },
