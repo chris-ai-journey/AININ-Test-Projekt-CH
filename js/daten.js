@@ -150,8 +150,8 @@ const KRAEUTER = [
   {
     name: 'Gänseblümchen', monate: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     info: 'Blüht fast das ganze Jahr. Blüten und Blätter schmecken mild und nussig.', symbol: 'bluete',
-    foto: 'bilder/gaensebluemchen.jpg',
-    fotoNachweis: 'Foto: Flocci Nivis, Wikimedia Commons, Lizenz CC BY 4.0'
+    // Fremdes Foto (CC BY 4.0): Nachweis steht auf der Kontaktseite unter „Bildnachweis“.
+    foto: 'bilder/gaensebluemchen.jpg'
   },
   { name: 'Vogelmiere', monate: [1, 2, 3, 4, 10, 11, 12], info: 'Wächst sogar im Winter. Schmeckt frisch wie junger Mais, gut im Salat.', symbol: 'blatt' },
   { name: 'Fichte', monate: [1, 2, 11, 12], info: 'Nadeln und Harz duften nach Wald. Gut für Tee und zum Räuchern.', symbol: 'kraeuterbund' },
