@@ -879,6 +879,22 @@ svg {
   color: var(--salbei);
 }
 
+.kraut-foto {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex: none;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--salbei-hell);
+}
+
+.foto-nachweis {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--braun-hell);
+}
+
 .hinweis-box {
   margin: 0 0 2rem;
   padding: 1rem 1.25rem;
@@ -908,4 +924,5 @@ svg {
 
 .kontakt-liste li {
   padding: 0.5rem 0;
+  overflow-wrap: anywhere;
 }

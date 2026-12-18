@@ -10,3 +10,16 @@ Das Foto erscheint dann automatisch auf der Karte.
 Gibt es kein Foto, zeigt die Karte das gezeichnete Symbol.
 
 Tipp: Querformat, ungefähr 1200 x 675 Pixel, kleiner als 300 KB.
+
+
+Fotos für Kräuter (Kräuter-Kalender)
+
+1. Foto in diesen Ordner legen, z. B. bilder/wacholder.jpg
+2. In js/daten.js beim Kraut zwei Zeilen ergänzen:
+     foto: 'bilder/wacholder.jpg',
+     fotoNachweis: 'Foto: Name, Lizenz'
+3. Bei fremden Fotos den Nachweis auch in BILDNACHWEIS.txt und auf der
+   Kontaktseite (Abschnitt Bildnachweis) eintragen.
+4. Im Kalender erscheint das Foto statt des Symbols.
+
+Nur Fotos verwenden, die Sie selbst gemacht haben oder nutzen dürfen.

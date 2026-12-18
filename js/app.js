@@ -661,9 +661,14 @@ function erstelleMonatAbschnitt(monat) {
         '<ul class="kraeuter">';
 
   kraeuter.forEach(function (kraut) {
-    html += '<li>' +
-      '<span class="kraut-symbol">' + (SYMBOLE[kraut.symbol] || SYMBOLE.blatt) + '</span>' +
-      '<span><strong>' + schuetze(kraut.name) + '</strong><br>' + schuetze(kraut.info) + '</span>' +
+    // Mit Foto: Foto statt Symbol, darunter der Bildnachweis.
+    const bild = kraut.foto
+      ? '<img class="kraut-foto" src="' + schuetze(kraut.foto) + '" alt="Foto: ' + schuetze(kraut.name) + '" loading="lazy">'
+      : '<span class="kraut-symbol">' + (SYMBOLE[kraut.symbol] || SYMBOLE.blatt) + '</span>';
+    html += '<li>' + bild +
+      '<span><strong>' + schuetze(kraut.name) + '</strong><br>' + schuetze(kraut.info) +
+        (kraut.foto && kraut.fotoNachweis ? '<small class="foto-nachweis">' + schuetze(kraut.fotoNachweis) + '</small>' : '') +
+      '</span>' +
       '</li>';
   });
 

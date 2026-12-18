@@ -140,9 +140,19 @@ const ANGEBOTE = [
 /*
   Kräuter für den Kräuter-Kalender.
   monate: Monate, in denen man das Kraut sammeln kann (1 = Januar, 12 = Dezember).
+
+  Foto (freiwillig): Mit "foto" zeigt der Kalender ein Foto statt des Symbols.
+  - foto:        Pfad zum Foto im Ordner bilder, z. B. 'bilder/gaensebluemchen.jpg'
+  - fotoNachweis: Wer hat das Foto gemacht, unter welcher Lizenz? Steht klein unter dem Kraut.
+                  Nur Fotos verwenden, die Sie nutzen dürfen. Details in bilder/BILDNACHWEIS.txt.
 */
 const KRAEUTER = [
-  { name: 'Gänseblümchen', monate: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], info: 'Blüht fast das ganze Jahr. Blüten und Blätter schmecken mild und nussig.', symbol: 'bluete' },
+  {
+    name: 'Gänseblümchen', monate: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    info: 'Blüht fast das ganze Jahr. Blüten und Blätter schmecken mild und nussig.', symbol: 'bluete',
+    foto: 'bilder/gaensebluemchen.jpg',
+    fotoNachweis: 'Foto: Flocci Nivis, Wikimedia Commons, Lizenz CC BY 4.0'
+  },
   { name: 'Vogelmiere', monate: [1, 2, 3, 4, 10, 11, 12], info: 'Wächst sogar im Winter. Schmeckt frisch wie junger Mais, gut im Salat.', symbol: 'blatt' },
   { name: 'Fichte', monate: [1, 2, 11, 12], info: 'Nadeln und Harz duften nach Wald. Gut für Tee und zum Räuchern.', symbol: 'kraeuterbund' },
   { name: 'Wacholder', monate: [1, 2, 9, 10, 11, 12], info: 'Die blauen Beeren würzen Kraut und Wild. Nur reife, dunkle Beeren sammeln.', symbol: 'beere' },

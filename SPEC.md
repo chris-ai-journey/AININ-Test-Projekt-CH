@@ -113,6 +113,10 @@ Alle Inhalte stehen in **einer Datei** (`js/daten.js`), damit die Firma sie leic
 | monate | Monate zum Sammeln (1–12) | `[3, 4, 5]` |
 | info | ein Satz | Riecht nach Knoblauch, wächst in feuchten Wäldern. |
 | symbol | gezeichnetes Symbol | `blatt` |
+| foto | freiwillig: Foto statt Symbol | `bilder/gaensebluemchen.jpg` |
+| fotoNachweis | freiwillig: Urheber und Lizenz, steht klein unter dem Kraut | Foto: Flocci Nivis, Wikimedia Commons, Lizenz CC BY 4.0 |
+
+Fremde Fotos brauchen zusätzlich einen vollständigen Nachweis auf der Kontaktseite (Abschnitt „Bildnachweis“) und in `bilder/BILDNACHWEIS.txt`.
 
 Mindestens 15 Kräuter, sodass jeder Monat mindestens ein Kraut hat.
 
